@@ -1,0 +1,31 @@
+\section{Data}\label{sec:data}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.86\linewidth]{figures/fig_gallery.pdf}
+  \caption{Six training scenes, west to east. Top: true colour. Middle: SWIR\,2, near infrared and red shown as red, green and blue. Bottom:
+  the labelled burn. Several scars that are faint in true colour are clear in the infrared. Each scene is 15.4\,km wide.}
+  \label{fig:gallery}
+\end{figure*}
+
+\paragraph{Scenes and labels.} HLS Burn Scars~\cite{hlsburnscars2023} has 804 scenes of $512\times512$ pixels at 30\,m from the
+contiguous US, 2018 to 2021 (CC BY 4.0). Each has six bands (blue, green, red, narrow near infrared, SWIR\,1 and SWIR\,2) as surface
+reflectance, and a mask made from the fire perimeters of the Monitoring Trends in Burn Severity programme~\cite{eidenshink2007mtbs}.
+Burned pixels are 11\% of the total (\cref{fig:gallery}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig_map.pdf}
+  \caption{The 804 scenes in the ground-disjoint split. Marker area grows with the burned share of the scene.}
+  \label{fig:map}
+\end{figure}
+
+\paragraph{Two splits.} The dataset comes with a random split of 540 training and 264 validation scenes and no test set. The authors of
+Prithvi 2.0 published a second split of 524 training, 160 validation and 120 test scenes~\cite{prithvi2burnscars}
+(\cref{fig:map}). Both divide the same 804 scenes, so a model trained on one cannot be scored on the other.
+
+\paragraph{Overlap audit.} We placed every scene on the 30\,m grid of its map zone and intersected each held-out scene with every
+training scene. In the official split, \res{auditAny} of 264 validation scenes share ground with a training scene, and \res{auditHalf}
+of them share more than half of their area with a single one. The scars themselves hardly overlap: \res{auditScar}\% of the burned
+validation pixels are labelled burned in a training scene, because overlapping scenes mostly show different fires. In the second split
+the overlap is zero. We use the second split for the experiment and the official one only to compare with the published score.

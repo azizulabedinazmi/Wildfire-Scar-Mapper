@@ -1,0 +1,39 @@
+\section{Experimental setup}\label{sec:setup}
+
+\paragraph{Design.} Three networks, four budgets (10, 25, 50 and 100\% of the training scenes) and three seeds give 36 runs. The budgets
+are nested: a seed's 10\% subset lies inside its 25\% subset. The learning rate of each network was picked from three values on the
+validation set, with all labels and one seed (\cref{tab:lr}). The test set played no part in any choice.
+
+\begin{table}[t]
+  \centering
+  \caption{Validation IoU (\%) in the learning rate search, 100\% of labels, one seed. The best rate in each row was used for all other runs.}
+  \label{tab:lr}
+  \small
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    Model & $3\!\times\!10^{-5}$ & $10^{-4}$ & $3\!\times\!10^{-4}$ & $10^{-3}$ \\
+    \midrule
+    \input{generated/table_lr}
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Metric.} The IoU of the burn class, with true positives, false positives and false negatives summed over all valid pixels of the
+test set. This is the convention of the published scores. It gives large fires more weight than small ones, so \cref{sec:analysis}
+also reports scores by fire size.
+
+\paragraph{Uncertainty.} Scenes from the same map tile are not independent. We resample the \res{bootTiles} test tiles 10,000 times, recompute
+the pooled IoU of every seed on each resample, average the seeds and take 95\% percentile intervals. Differences are paired: both models
+are scored on the same resample. The intervals cover the choice of test tiles. They do not fully cover training noise, which we show as
+single seeds in \cref{fig:budget}.
+
+\paragraph{Hypotheses.} Five hypotheses and their rules (\cref{tab:verdicts}) were committed to the repository before the first training run.
+A hypothesis counts as supported only if its interval excludes zero and its estimate passes the stated minimum.
+
+\paragraph{Checking the ruler.} We first scored the released Prithvi 2.0 burn scar checkpoint on its published test split. Our code gives
+\res{iouRef}. TerraTorch 1.2.17~\cite{gomes2025terratorch}, the library the model was made with, gives 84.8 on the same files. The model
+card reports 87.52~\cite{prithvi2burnscars}. The two programs agree, so we treat \res{iouRef} as the score of the released files; we
+do not know why the card differs. One detail matters when reusing this model at 512 pixels: the position grid must be stretched from
+$14\times14$. Recomputing it at the new size, as the model file on Hugging Face does, lowers the score to 69.1.
+
+\paragraph{Compute.} The \res{nRuns} runs took \res{gpuHours} GPU hours on two free Kaggle T4 GPUs, with PyTorch~\cite{paszke2019pytorch}.

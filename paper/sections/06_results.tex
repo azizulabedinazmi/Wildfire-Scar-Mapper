@@ -1,0 +1,29 @@
+\section{Results}\label{sec:results}
+
+\draftnote{one subsection per hypothesis; every number is a macro.}
+
+\begin{ppkeybox}[Key result]
+\small One or two sentences with the main number.
+\end{ppkeybox}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.9\linewidth]{figures/example.pdf}
+  \caption{Single-column figure (3.5\,in wide when generated). Use figure* at 80 to 95\% of the text width for wide figures, and define figure*/table* one page before the text that discusses them.}
+  \label{fig:example}
+\end{figure}
+
+\begin{table}[t]
+  \centering
+  \caption{Hypotheses and outcomes. Tint every other row with \texttt{\textbackslash pprowtint}.}
+  \label{tab:verdicts}
+  \small
+  \begin{tabular}{@{}llc@{}}
+    \toprule
+    & Claim & Supported \\
+    \midrule
+    H1 & First claim & yes \\
+    \pprowtint H2 & Second claim & no \\
+    \bottomrule
+  \end{tabular}
+\end{table}

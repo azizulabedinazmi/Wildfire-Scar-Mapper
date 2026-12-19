@@ -1,0 +1,27 @@
+\section{Method}\label{sec:method}
+
+\paragraph{Burn index.} $\mathrm{NBR}=(\rho_{\mathrm{NIR}}-\rho_{\mathrm{SWIR2}})/(\rho_{\mathrm{NIR}}+\rho_{\mathrm{SWIR2}})$. A pixel is
+burned if NBR is below one threshold, chosen to maximise IoU on all training scenes ($\res{nbrT}$; \cref{fig:nbr}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.86\linewidth]{figures/fig_nbr.pdf}
+  \caption{NBR of burned and unburned training pixels. One date and one threshold cannot separate them.}
+  \label{fig:nbr}
+\end{figure}
+
+\paragraph{Prithvi, pretrained and random.} The encoder is the ViT-B/16 of Prithvi-EO-1.0-100M~\cite{jakubik2023prithvi}, applied to one
+date. Tokens after blocks 3, 6, 9 and 12 become feature maps at strides 4, 8, 16 and 32 and feed a U-Net
+decoder~\cite{ronneberger2015unet}, the design of the released Prithvi 2.0 burn scar model~\cite{prithvi2burnscars}. The network has
+102 million parameters, all trained. The \emph{pretrained} version loads the published encoder weights. The \emph{random} version keeps
+its random start. The decoder starts from the same random numbers in both, and both see the same batches, so the starting weights of
+the encoder are the only difference.
+
+\paragraph{U-Net.} A U-Net with a ResNet-34 encoder~\cite{he2015resnet} pretrained on ImageNet~\cite{deng2009imagenet}, with the first
+layer adapted to six bands~\cite{iakubovskii2019smp} (24 million parameters). This is what a practitioner would try first.
+
+\paragraph{Training.} Every network gets the same recipe: 2,000 steps of AdamW~\cite{loshchilov2017adamw} on 16 random
+$224\times224$ crops, flips and right-angle rotations, weight decay 0.05, 10\% warm-up, then cosine decay. The loss is cross-entropy
+plus soft Dice on the burn class~\cite{milletari2016vnet}. The number of steps does not depend on the label budget, so small budgets
+repeat their scenes more often instead of training less. We score the checkpoint with the best validation IoU out of ten. A scene is
+mapped with nine overlapping $224\times224$ windows whose probabilities are averaged, with a cut at 0.5.

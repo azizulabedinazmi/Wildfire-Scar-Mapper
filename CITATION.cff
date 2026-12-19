@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below and credit Azizul Abedin Azmi."
+type: software
+title: "Wildfire Scar Mapper: label budgets for burn scar mapping with a geospatial foundation model"
+authors:
+  - family-names: "Azmi"
+    given-names: "Azizul Abedin"
+    orcid: "https://orcid.org/0009-0003-5269-6900"
+version: 1.0.0
+date-released: "2026-12-20"
+license: MIT
+repository-code: "https://github.com/azizulabedinazmi/Wildfire-Scar-Mapper"
+url: "https://github.com/azizulabedinazmi/Wildfire-Scar-Mapper"
+keywords:
+  - burn scar mapping
+  - wildfire
+  - geospatial foundation models
+  - Prithvi
+  - label efficiency
+  - semantic segmentation
+  - remote sensing
+references:
+  - type: data
+    title: "hls_burn_scars"
+    authors:
+      - name: "IBM NASA Geospatial"
+    year: 2023
+    doi: "10.57967/hf/0956"
+  - type: generic
+    title: "Foundation Models for Generalist Geospatial Artificial Intelligence"
+    authors:
+      - family-names: "Jakubik"
+        given-names: "Johannes"
+      - name: "et al."
+    year: 2023
+    identifiers:
+      - type: url
+        value: "https://arxiv.org/abs/2310.18660"

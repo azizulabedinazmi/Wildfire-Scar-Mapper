@@ -1,0 +1,20 @@
+\section{Related work}\label{sec:related}
+
+\paragraph{Burned area from satellites.} Burning removes vegetation, which lowers near-infrared reflectance and raises shortwave
+infrared reflectance. Ratios of the two bands have been used to map burns since Landsat Thematic Mapper~\cite{garcia1991burns}. The
+normalised burn ratio (NBR) and its before-and-after difference remain standard for burn
+severity~\cite{miller2007rdnbr,eidenshink2007mtbs}. The dataset used here has one image per fire, so the difference is not available
+and NBR must work from a single date.
+
+\paragraph{Foundation models on this task.} Prithvi 1.0 is a vision transformer~\cite{dosovitskiy2020vit} pretrained as a masked
+autoencoder~\cite{he2021mae} on HLS images of the contiguous US~\cite{jakubik2023prithvi}. Prithvi 2.0 is larger and was pretrained
+on global data~\cite{szwarcman2024prithvi2}. PANGAEA compared twelve foundation models with frozen encoders on eleven datasets. On
+HLS Burn Scars with all labels, the U-Net had the best mean IoU over both classes (84.51, against 83.62 for Prithvi), and with 10\%
+of the labels it was 79.46 against 77.73~\cite{marsocci2024pangaea}. A recent study of label errors found multispectral foundation
+models and an ImageNet ResNet-50 equally robust on about half of its datasets~\cite{saif2026labelerrors}. Another line of work avoids
+fire-specific images altogether: yearly embeddings matched paired before-and-after images for burned area
+mapping~\cite{knezevic2026embeddings}. We differ in changing one thing only, the starting weights, and in measuring that change at four
+label budgets with uncertainty.
+
+\paragraph{Fair spatial tests.} Nearby places look alike, so a random split can flatter a model~\cite{roberts2017blockcv,ploton2020spatial}.
+Leakage of this kind is common in applied machine learning~\cite{kapoor2023leakage}. We measure it for this dataset instead of assuming it.

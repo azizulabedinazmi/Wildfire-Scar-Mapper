@@ -1,0 +1,27 @@
+\section{Introduction}\label{sec:intro}
+
+Maps of burned ground support damage assessment, recovery planning and fire statistics, and satellites are the practical way to
+make them over large areas~\cite{chuvieco2019burned}. A geospatial foundation model promises to make this cheap: a large network is
+pretrained once on unlabelled satellite images, and then adapted to a task with a small labelled set. Prithvi, trained by IBM and
+NASA on Harmonized Landsat and Sentinel-2 (HLS) images~\cite{claverie2018hls,jakubik2023prithvi}, uses burn scar mapping as one of
+its showcase tasks.
+
+How much does the pretraining itself contribute? The published evidence is mixed. In the Prithvi paper, pretraining raised the burn
+scar IoU of the same network from 72.26 to 73.62, and a U-Net reached 71.01~\cite{jakubik2023prithvi}. In the PANGAEA benchmark, a
+U-Net trained from scratch scored above Prithvi on the same dataset, at 100\% and at 10\% of the
+labels~\cite{marsocci2024pangaea}. The two studies leave a gap. The first removes labels only from the pretrained network, so it
+cannot say whether pretraining matters \emph{more} when labels are scarce, which is the main argument for a foundation model. The
+second freezes the foundation encoders and gives no uncertainty for these scores.
+
+This paper measures that effect directly. We train one network twice, from Prithvi weights and from random weights, with
+\res{scenesTen}, \res{scenesTwentyFive}, \res{scenesFifty} and \res{scenesFull} labelled scenes and three seeds each. An
+ImageNet-pretrained U-Net and a one-threshold burn index set the scale. Our contributions are:
+\begin{enumerate}[label=(\roman*)]
+  \item a label-budget experiment in which only the starting weights differ, with hypotheses fixed before training and intervals
+  from a paired bootstrap over map tiles;
+  \item a pixel-exact overlap audit of the dataset's official split, which shares ground between training and validation but almost no
+  labelled scar pixels;
+  \item a check of the scoring code against the public library, which shows that the released Prithvi 2.0 burn scar checkpoint scores
+  \res{iouRef} on its published test split, not the 87.52 on its model card;
+  \item one public notebook that reproduces every number and figure, and an app that maps a scar and exports it.
+\end{enumerate}
