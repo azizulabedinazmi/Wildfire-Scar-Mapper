@@ -61,4 +61,11 @@ One notebook holds all the code and writes the app, figures, result tables and p
 
 ## Changes after the start
 
-None.
+1. **2026-12-20, before any training: the metric gate.** The released Prithvi-EO-2.0-300M-BurnScars checkpoint does not
+   reach the 87.52 on its model card. This project's code gives 84.9 on the published test split. TerraTorch 1.2.17,
+   the library the checkpoint was made with, gives 84.8 on the same files (validation: 82.3 in both, card: 84.28). The
+   original gate therefore fails, for a reason outside this code. New gate: agree with TerraTorch within 0.5 points. It
+   passes. The card's number is quoted only as published, and 84.9 is the reference in every comparison.
+2. **Same check: position embeddings.** Recomputing the sine-cosine grid at 512 px, as the model file on Hugging Face does,
+   gives 69.1. Stretching the 14 x 14 grid, as TerraTorch does, gives 84.9. The trained models here use 224 px windows, so
+   no resizing is needed.
