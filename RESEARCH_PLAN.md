@@ -69,3 +69,6 @@ One notebook holds all the code and writes the app, figures, result tables and p
 2. **Same check: position embeddings.** Recomputing the sine-cosine grid at 512 px, as the model file on Hugging Face does,
    gives 69.1. Stretching the 14 x 14 grid, as TerraTorch does, gives 84.9. The trained models here use 224 px windows, so
    no resizing is needed.
+3. **Same day, before the full run: overlap count corrected.** On the 30 m pixel grid, 83 of 264 official validation chips
+   share ground with a training chip, not 89. The first count used longitude/latitude boxes, which are slightly larger
+   than the tilted chips. The other two figures (29 by more than half, 0.7% of burned pixels) do not change.
