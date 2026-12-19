@@ -1,3 +1,20 @@
-\section{Limitations}\label{sec:limitations}
+\section{Limitations}\label{sec:limits}
 
-\draftnote{one paragraph per limitation with a run-in heading.}
+\paragraph{One task, one country.} All scenes come from the contiguous US, 2018 to 2021, and every scene contains a fire. The results
+say nothing about other continents, other sensors or the false alarm rate on scenes without a burn.
+
+\paragraph{One foundation model.} We tested Prithvi-EO-1.0-100M with one decoder and full fine-tuning. Newer or larger models, frozen
+encoders or other decoders could behave differently. Prithvi 1.0 was pretrained on images of the same country, which should favour it here.
+
+\paragraph{Labels are perimeters.} The masks come from fire perimeters drawn by analysts, so unburned islands can be labelled burned. A
+model that maps such islands correctly loses IoU.
+
+\paragraph{Ground-disjoint is not fully independent.} No test pixel is seen in training, but some test scenes lie in the same map tile
+as a training scene, so climate and vegetation can be alike.
+
+\paragraph{Budgets and tuning.} Learning rates were chosen with all labels and reused at smaller budgets. The validation set keeps its
+160 scenes at every budget, so a real project with 52 labelled scenes would have fewer scenes to choose a checkpoint with. Three seeds per
+cell give only a rough view of training noise.
+
+\paragraph{A fixed training length.} Every network trained for 2,000 steps. Random weights may need longer to catch up, so the gain from
+pretraining should be read as the gain at this training length.

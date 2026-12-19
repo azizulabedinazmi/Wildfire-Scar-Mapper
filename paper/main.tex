@@ -23,6 +23,9 @@
 \IfFileExists{generated/numbers.tex}{\input{generated/numbers.tex}}{}
 \newcommand{\res}[1]{\ifcsname #1\endcsname\csname #1\endcsname\else\textbf{\textcolor{red}{[#1]}}\fi}
 
+% Table rows written by the notebook (the primitive \input is needed before a rule).
+\makeatletter\newcommand{\tablerows}[1]{\@@input #1.tex }\makeatother
+
 % Notes to the author: kept in the source, hidden in the PDF. \showdraftnotestrue shows them.
 \newif\ifshowdraftnotes
 \showdraftnotesfalse

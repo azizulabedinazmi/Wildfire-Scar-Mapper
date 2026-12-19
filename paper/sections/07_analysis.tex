@@ -1,3 +1,27 @@
-\section{Ablations and analysis}\label{sec:analysis}
+\section{Analysis}\label{sec:analysis}
 
-\draftnote{one paragraph per ablation with a short bold run-in heading.}
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.84\linewidth]{figures/fig_size.pdf}
+  \caption{Left: burn IoU by labelled burned area, all labels. Right: mapped against labelled area for each test scene.}
+  \label{fig:size}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.90\linewidth]{figures/fig_curves.pdf}
+  \caption{Validation IoU during training at the four label budgets. Lines are means over three seeds and bands span the lowest and highest
+  seed.}
+  \label{fig:curves}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.80\linewidth]{figures/fig_errors.pdf}
+  \caption{Good to bad. Test scenes with a scar above 300\,ha, ranked by the IoU of pretrained Prithvi: second best, median, lower quartile, third
+  worst and worst. Orange: correct. Pink: false alarm.
+  Blue: missed. The number is the scene IoU in percent.}
+  \label{fig:errors}
+\end{figure*}
+
+\draftnote{ANALYSIS PROSE: write after the Kaggle run.}

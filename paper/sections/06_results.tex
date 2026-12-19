@@ -1,29 +1,54 @@
 \section{Results}\label{sec:results}
 
-\draftnote{one subsection per hypothesis; every number is a macro.}
-
 \begin{ppkeybox}[Key result]
-\small One or two sentences with the main number.
+\small \draftnote{one sentence that answers the title, once the results are in.}
+With all \res{scenesFull} labelled scenes, pretraining changes the burn IoU of the same network by \res{hOne} points (95\% interval
+\res{hOneLo} to \res{hOneHi}). With \res{scenesTen} scenes the change is \res{gainRandTen} points (\res{gainRandTenLo} to
+\res{gainRandTenHi}).
 \end{ppkeybox}
 
-\begin{figure}[t]
+\begin{figure*}[t]
   \centering
-  \includegraphics[width=0.9\linewidth]{figures/example.pdf}
-  \caption{Single-column figure (3.5\,in wide when generated). Use figure* at 80 to 95\% of the text width for wide figures, and define figure*/table* one page before the text that discusses them.}
-  \label{fig:example}
-\end{figure}
+  \includegraphics[width=0.86\linewidth]{figures/fig_budget.pdf}
+  \caption{Left: burn IoU on the 120 test scenes against the number of labelled training scenes. Small marks are single seeds, lines are
+  means over three seeds and bands are 95\% intervals over map tiles. Right: paired difference between pretrained Prithvi and the two
+  other networks.}
+  \label{fig:budget}
+\end{figure*}
+
+\begin{table*}[t]
+  \centering
+  \caption{Burn IoU (\%) on the ground-disjoint test set, mean of three seeds, with 95\% intervals over map tiles. The burn index scores
+  \res{iouNbr} [\res{iouNbrLo}, \res{iouNbrHi}] and the released Prithvi 2.0 checkpoint, three times the size and trained on all labels,
+  scores \res{iouRef} [\res{iouRefLo}, \res{iouRefHi}].}
+  \label{tab:main}
+  \small
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    Labelled scenes & \res{scenesTen} & \res{scenesTwentyFive} & \res{scenesFifty} & \res{scenesFull} \\
+    \midrule
+    \tablerows{generated/table_main}
+    \bottomrule
+  \end{tabular}
+\end{table*}
 
 \begin{table}[t]
   \centering
-  \caption{Hypotheses and outcomes. Tint every other row with \texttt{\textbackslash pprowtint}.}
+  \caption{The five hypotheses, fixed before training. Estimates are differences in burn IoU, in points, with 95\% intervals. H1, H3 and
+  H4 also need at least 2 points. H5 reports the weakest of the three networks.}
   \label{tab:verdicts}
-  \small
-  \begin{tabular}{@{}llc@{}}
+  \footnotesize\setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{@{}lp{0.33\linewidth}rl@{}}
     \toprule
-    & Claim & Supported \\
+    & Claim & Estimate & Verdict \\
     \midrule
-    H1 & First claim & yes \\
-    \pprowtint H2 & Second claim & no \\
+    H1 & Pretraining helps, all labels & \res{hOne} [\res{hOneLo}, \res{hOneHi}] & \res{hOneVerdict} \\
+    \pprowtint H2 & It helps more at 10\% & \res{hTwo} [\res{hTwoLo}, \res{hTwoHi}] & \res{hTwoVerdict} \\
+    H3 & Prithvi beats U-Net, all labels & \res{hThree} [\res{hThreeLo}, \res{hThreeHi}] & \res{hThreeVerdict} \\
+    \pprowtint H4 & Prithvi beats U-Net, 10\% & \res{hFour} [\res{hFourLo}, \res{hFourHi}] & \res{hFourVerdict} \\
+    H5 & All beat the index, 10\% & \res{hFive} [\res{hFiveLo}, \res{hFiveHi}] & \res{hFiveVerdict} \\
     \bottomrule
   \end{tabular}
 \end{table}
+
+\draftnote{RESULTS PROSE: write after the Kaggle run.}
