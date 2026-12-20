@@ -15,7 +15,7 @@
 only seen everyday photos beat Prithvi 1.0 at every label budget.**
 
 <p align="center">
-  <a href="#the-app"><b>See the app</b></a> ·
+  <a href="https://huggingface.co/spaces/azizulabedinazmi/wildfire-scar-mapper"><b>Try the app</b></a> ·
   <a href="https://www.kaggle.com/code/azizulabedinazmi/wildfire-scar-mapper"><b>Run the notebook</b></a> ·
   <a href="paper/wildfire_scar_mapper.pdf"><b>Read the paper</b></a> ·
   <a href="https://huggingface.co/azizulabedinazmi/wildfire-scar-mapper"><b>Get the model</b></a>
@@ -73,17 +73,16 @@ scenes.
 ## The app
 
 <p align="center">
-  <img src="assets/app.png" width="85%" alt="The app: a before and after slider over a satellite scene, the burned area in hectares and the controls"/>
+  <a href="https://huggingface.co/spaces/azizulabedinazmi/wildfire-scar-mapper"><img src="assets/app.png" width="85%" alt="The app: a slider between a satellite scene and the mapped burn scar, with the burned area in hectares"/></a>
 </p>
 
 Pick a scene or upload a six-band GeoTIFF. You get a before/after slider, the burned area in hectares, and a GeoTIFF and GeoJSON of the
-scar that open in QGIS. It runs on a CPU. To start it, download the `app/` folder from the output of the
-[Kaggle notebook](https://www.kaggle.com/code/azizulabedinazmi/wildfire-scar-mapper/output), then run this inside it:
+scar that open in QGIS. **[The app](https://huggingface.co/spaces/azizulabedinazmi/wildfire-scar-mapper) runs inside your browser**, so your file never leaves your device. The first visit downloads the
+model (49 MB); after that a scene takes a few seconds.
 
-```
-pip install -r requirements.txt
-python app.py
-```
+The notebook also writes a Python version. Download the `app/` folder from its
+[output](https://www.kaggle.com/code/azizulabedinazmi/wildfire-scar-mapper/output), then run `pip install -r requirements.txt` and `python app.py`
+inside it. Both versions gave the same map, pixel for pixel, on the four example scenes.
 
 ## Where it fails
 
@@ -97,8 +96,8 @@ else. **This is a research project. Do not use it for emergency decisions.**
 
 ## Run it yourself
 
-All code is in **one notebook**, [`wildfire-scar-mapper.ipynb`](wildfire-scar-mapper.ipynb): data, checks, training, statistics, figures,
-the app and every number in the paper.
+The whole study is **one notebook**, [`wildfire-scar-mapper.ipynb`](wildfire-scar-mapper.ipynb): data, checks, training, statistics, figures,
+a Python app and every number in the paper. Only the browser app lives outside it.
 
 1. Open it [on Kaggle](https://www.kaggle.com/code/azizulabedinazmi/wildfire-scar-mapper) and press **Copy & Edit**.
 2. Choose **GPU T4 x2** and turn the internet on.
@@ -109,7 +108,7 @@ the app and every number in the paper.
 |---|---|
 | [`paper/`](paper) | LaTeX source, PDF and the [reference check](paper/references_check.md) |
 | [`figures/`](figures), [`results/`](results) | figures, tables and scores of every run, written by the notebook |
-| [`huggingface/`](huggingface) | the pages of the model and the demo (the notebook writes the app itself) |
+| [`huggingface/`](huggingface) | the model page and the code of the browser app |
 
 ## Cite
 

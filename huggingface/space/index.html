@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wildfire Scar Mapper</title>
+<meta name="description" content="Outline a burn scar in a satellite scene and measure it in hectares. Runs in your browser.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23101a14'/%3E%3Cpath d='M9 22l-2-7 5-6 8 1 5 6-3 8-7 1z' fill='%23ff8a1e' stroke='%23fff5c8' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+:root { --ground:#0d1410; --panel:#16201a; --line:#2b3a31; --text:#eef3ee; --soft:#a9b8ae; --fire:#ff9a3c; --edge:#fff5c8; color-scheme:dark }
+* { box-sizing:border-box }
+body { margin:0; background:var(--ground); color:var(--text); font:16px/1.5 system-ui, "Segoe UI", Roboto, sans-serif }
+main { max-width:1120px; margin:0 auto; padding:28px 20px 40px }
+h1 { font-size:1.75rem; line-height:1.2; margin:0 0 4px; letter-spacing:-.01em }
+h2 { font-size:.95rem; margin:0 0 8px; font-weight:600 }
+p { margin:0 0 12px } a { color:var(--fire) } .soft { color:var(--soft) } small { font-size:.85rem }
+.layout { display:grid; grid-template-columns:320px minmax(0,1fr); gap:28px; margin-top:22px; align-items:start }
+.controls { display:grid; gap:24px }
+.scenes { display:grid; grid-template-columns:1fr 1fr; gap:8px }
+button, .button { font:inherit; color:inherit; background:var(--panel); border:1px solid var(--line); border-radius:8px; cursor:pointer }
+.scenes button { padding:0; overflow:hidden; text-align:left }
+.scenes img { display:block; width:100%; aspect-ratio:3/2; object-fit:cover }
+.scenes span { display:block; padding:6px 8px; font-size:.8rem; line-height:1.3 }
+.scenes button[aria-pressed=true] { border-color:var(--fire); box-shadow:0 0 0 1px var(--fire) }
+:focus-visible { outline:3px solid var(--edge); outline-offset:2px }
+.drop { display:block; padding:14px; border:1px dashed #557061; border-radius:8px; cursor:pointer; text-align:center }
+.drop:hover, .drop.over { border-color:var(--fire); background:var(--panel) } .drop:focus-within { outline:3px solid var(--edge); outline-offset:2px }
+.hide { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+.views { display:flex; border:1px solid var(--line); border-radius:8px; overflow:hidden }
+.views label { flex:1; text-align:center; padding:8px; cursor:pointer } .views label:has(:checked) { background:var(--fire); color:#1b0f02; font-weight:600 }
+.views label:has(:focus-visible) { outline:3px solid var(--edge); outline-offset:-3px }
+input[type=range] { width:100%; accent-color:var(--fire); margin:6px 0 0 }
+.row { display:flex; justify-content:space-between; align-items:baseline }
+#area { font-size:2.5rem; font-weight:700; line-height:1.1; color:var(--fire); font-variant-numeric:tabular-nums; margin:0 } #detail { min-height:3em; margin-top:6px }
+.stage { position:relative; background:#070b08; border:1px solid var(--line); border-radius:10px; overflow:hidden; aspect-ratio:1; max-height:min(76vh,700px) }
+.stage canvas { position:absolute; inset:0; width:100%; height:100% }
+#after { clip-path:inset(0 0 0 var(--cut,50%)) }
+.handle { position:absolute; top:0; bottom:0; left:var(--cut,50%); width:2px; margin-left:-1px; background:#fff; pointer-events:none }
+.handle::after { content:"\2039\2002\203A"; position:absolute; top:50%; left:50%; translate:-50% -50%; padding:5px 10px 8px; border-radius:20px; background:#fff; color:#1b0f02; font-weight:700; line-height:1; white-space:nowrap }
+#cut { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:ew-resize; touch-action:pan-y }
+.stage:has(#cut:focus-visible) { outline:3px solid var(--edge); outline-offset:2px }
+.tag { position:absolute; bottom:10px; padding:2px 8px; border-radius:5px; background:#000b; font-size:.8rem; pointer-events:none } .tag.l { left:10px } .tag.r { right:10px }
+.busy { position:absolute; inset:auto 0 0; padding:40px 16px 14px; background:linear-gradient(transparent,#000d 45%); pointer-events:none } .busy progress { width:100%; height:6px; display:block; margin-top:6px; accent-color:var(--fire) }
+.files { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 0 } .button { padding:8px 14px; text-decoration:none } .button:hover, .scenes button:hover { border-color:var(--fire) }
+#error { background:#3a1712; border:1px solid #b5493a; border-radius:8px; padding:10px 14px; margin-bottom:12px }
+footer { margin-top:34px; padding-top:18px; border-top:1px solid var(--line); color:var(--soft); font-size:.9rem; max-width:80ch }
+[hidden] { display:none !important }
+@media (max-width:820px) { .layout { grid-template-columns:minmax(0,1fr) } .result { order:-1 } .scenes { grid-template-columns:repeat(2,1fr) } main { padding-top:20px } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Wildfire Scar Mapper</h1>
+  <p class="soft">Pick a satellite scene, then drag across it to see the burned ground the model found.</p>
+  <div class="layout">
+    <section class="controls" aria-label="Scene and settings">
+      <div>
+        <h2>Test scenes</h2>
+        <div class="scenes" id="scenes"></div>
+        <p class="soft" style="margin:8px 0 0"><small>The model never trained on these. They were picked because they map well.</small></p>
+      </div>
+      <div>
+        <h2>Your own scene</h2>
+        <label class="drop" id="drop"><input class="hide" type="file" id="file" accept=".tif,.tiff,image/tiff" aria-describedby="bands">Choose or drop a six-band GeoTIFF</label>
+        <p class="soft" id="bands" style="margin:8px 0 0"><small>Bands in order: blue, green, red, near infrared, SWIR 1, SWIR 2 (HLS S30: B02, B03, B04, B8A, B11, B12). Your file stays on this device.</small></p>
+      </div>
+      <div>
+        <h2 id="viewname">Compare with</h2>
+        <div class="views" role="radiogroup" aria-labelledby="viewname">
+          <label><input class="hide" type="radio" name="view" value="photo" checked>Photo</label>
+          <label><input class="hide" type="radio" name="view" value="infrared">Infrared</label>
+        </div>
+      </div>
+      <div>
+        <div class="row"><h2><label for="threshold">Confidence needed to call a pixel burned</label></h2><output id="level" for="threshold">0.50</output></div>
+        <input type="range" id="threshold" min="0.1" max="0.9" step="0.05" value="0.5">
+      </div>
+    </section>
+    <section class="result" aria-label="Result">
+      <div id="error" role="alert" hidden></div>
+      <div aria-live="polite"><p id="area">Loading</p><p id="detail" class="soft">The model is a 49 MB download the first time.</p></div>
+      <div class="stage" id="stage">
+        <canvas id="before"></canvas><canvas id="after" hidden></canvas>
+        <div class="handle" id="handle" hidden></div>
+        <span class="tag l" id="left" hidden>Photo</span><span class="tag r" id="right" hidden>Burn scar</span>
+        <input type="range" id="cut" min="0" max="100" step="0.5" value="50" aria-label="Move between the satellite view and the mapped burn scar" hidden>
+        <div class="busy" id="busy"><span id="doing">Loading the scene</span><progress id="progress" max="1"></progress></div>
+      </div>
+      <div class="files" id="files" hidden>
+        <a class="button" id="tif">GeoTIFF</a><a class="button" id="geojson">GeoJSON</a><a class="button" id="png">Picture</a>
+      </div>
+    </section>
+  </div>
+  <footer>
+    <p>Trained on fires in the contiguous US, 2018 to 2021. Small or old scars map less well. This is a research demo: do not use it for emergency decisions.</p>
+    <p>By Azizul Abedin Azmi. <a href="https://github.com/azizulabedinazmi/Wildfire-Scar-Mapper">Code and paper</a>, <a href="https://www.kaggle.com/code/azizulabedinazmi/wildfire-scar-mapper">Kaggle notebook</a>, <a href="https://huggingface.co/azizulabedinazmi/wildfire-scar-mapper">model</a>. Data: <a href="https://huggingface.co/datasets/ibm-nasa-geospatial/hls_burn_scars">HLS Burn Scars</a>, IBM and NASA, CC BY 4.0.</p>
+  </footer>
+</main>
+<script src="vendor/geotiff.js"></script>
+<script src="vendor/proj4.js"></script>
+<script type="module">
+import * as ort from './vendor/ort.wasm.min.mjs';
+import { BANDS, SceneError, readScene, burnProbability, burnMask, measure, stretch, paint, toGeoJSON, toGeoTIFF } from './core.js';
+
+const $ = id => document.getElementById(id), whole = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
+const SCENES = [['10TGS.2018285', '46.8°N 119.5°W', 2018], ['11SQC.2020196', '38.4°N 114.2°W', 2020], ['12SUC.2019223', '34.3°N 112.4°W', 2019], ['12TXK.2018215', '39.7°N 108.7°W', 2018]];
+let scene = null, probability = null, name = '', job = 0, links = [];
+
+ort.env.wasm.wasmPaths = new URL('./vendor/', location.href).href;
+ort.env.wasm.proxy = true;                                             // keeps the page responsive while it maps
+ort.env.wasm.numThreads = self.crossOriginIsolated ? Math.min(navigator.hardwareConcurrency || 1, 8) : 1;
+
+function progress(text, value) {
+  $('busy').hidden = text === null;
+  if (text === null) return;
+  $('doing').textContent = text;
+  if (value === undefined) $('progress').removeAttribute('value'); else $('progress').value = value;
+}
+
+/** Download the model once, showing progress, and start it. A failed download can be tried again. */
+let loading = null, download = 0;
+function getModel() {
+  loading ??= (async () => {
+    const response = await fetch('model.onnx');
+    if (!response.ok) throw new Error(`model download: ${response.status}`);
+    const parts = [], reader = response.body.getReader();
+    for (let got = 0; ;) { const { done, value } = await reader.read(); if (done) break; parts.push(value); got += value.length; download = Math.min(got / 49.1e6, 1); }
+    const bytes = new Uint8Array(await new Blob(parts).arrayBuffer());
+    const session = await ort.InferenceSession.create(bytes, { executionProviders: ['wasm'] });
+    return async x => (await session.run({ x: new ort.Tensor('float32', x, [1, 6, 224, 224]) })).p.data;
+  })().catch(e => { loading = null; throw e; });
+  return loading;
+}
+
+function show(canvas, rgba, { w, h }) {
+  canvas.width = w; canvas.height = h;
+  canvas.getContext('2d').putImageData(new ImageData(rgba, w, h), 0, 0);
+}
+
+const currentView = () => document.querySelector('[name=view]:checked').value;
+const stretched = view => (scene[view] ??= stretch(scene, BANDS[view]));
+function drawBefore() {
+  if (!scene) return;
+  show($('before'), stretched(currentView()), scene);
+  $('left').textContent = currentView() === 'photo' ? 'Photo' : 'Infrared';
+}
+
+function drawResult() {
+  if (!probability) return;
+  const mask = burnMask(probability, scene.ok, +$('threshold').value), m = measure(scene, mask);
+  show($('after'), paint(stretched('infrared'), mask, scene.w, scene.h), scene);
+  for (const id of ['after', 'handle', 'left', 'right', 'cut', 'files']) $(id).hidden = false;
+  $('area').textContent = `${whole.format(m.hectares)} ha burned`;
+  $('detail').textContent = `${whole.format(m.acres)} acres, ${m.share.toFixed(1)}% of the scene. The burn index formula alone would say ${whole.format(m.formula)} ha.` +
+    (m.metric ? '' : ' This file has no metric map projection that the app knows, so areas assume 30 m pixels.');
+  links.forEach(URL.revokeObjectURL); links = [];
+  const offer = (id, data, type, ending) => {
+    $(id).hidden = data === null;
+    if (data === null) return;
+    const url = URL.createObjectURL(data instanceof Blob ? data : new Blob([data], { type }));
+    links.push(url); $(id).href = url; $(id).download = `${name}_burn_scar.${ending}`;
+  };
+  offer('tif', toGeoTIFF(mask, scene), 'image/tiff', 'tif');
+  offer('geojson', toGeoJSON(mask, scene, m.hectares, proj4), 'application/geo+json', 'geojson');
+  const id = job;
+  $('after').toBlob(blob => { if (id === job && blob) offer('png', blob, '', 'png'); });
+}
+
+async function open(getBuffer, title) {
+  const id = ++job, newer = () => id !== job;
+  scene = probability = null; name = title;
+  $('error').hidden = true;
+  for (const part of ['after', 'handle', 'left', 'right', 'cut', 'files']) $(part).hidden = true;
+  $('area').textContent = 'Mapping'; $('detail').textContent = 'This takes a few seconds. The first visit also downloads the model (49 MB).';
+  progress('Loading the scene');
+  try {
+    const next = await readScene(await getBuffer(), GeoTIFF);
+    if (newer()) return;
+    scene = next;
+    $('stage').style.aspectRatio = `${scene.w} / ${scene.h}`;
+    drawBefore();
+    const tick = setInterval(() => { if (!newer()) progress(download < 1 ? `Downloading the model, ${Math.round(download * 49)} of 49 MB` : 'Starting the model', download < 1 ? download : undefined); }, 150);
+    let run;
+    try { run = await getModel(); } finally { clearInterval(tick); }
+    if (newer()) return;
+    progress('Mapping the burn scar', 0);
+    const result = await burnProbability(scene, run, (done, all) => { if (newer()) return false; progress(`Mapping the burn scar, ${done} of ${all} windows`, done / all); });
+    if (!result || newer()) return;
+    probability = result;
+    progress(null);
+    drawResult();
+  } catch (e) {
+    if (newer()) return;
+    if (!(e instanceof SceneError)) console.error(e);
+    progress(null);
+    $('before').width = 1;                                              // clears the previous picture
+    $('area').textContent = 'No map yet'; $('detail').textContent = '';
+    $('error').textContent = e instanceof SceneError ? e.message : 'The app could not finish. Check your connection, then pick the scene again.';
+    $('error').hidden = false;
+  }
+}
+
+function press(button) { for (const b of $('scenes').children) b.setAttribute('aria-pressed', b === button); }
+for (const [id, place, year] of SCENES) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.innerHTML = `<img src="examples/${id}.webp" alt="" width="180" height="120"><span>${place}<br>${year}</span>`;
+  button.onclick = () => { press(button); open(async () => { const r = await fetch(`examples/${id}.tif`); if (!r.ok) throw new Error(`scene download: ${r.status}`); return r.arrayBuffer(); }, id); };
+  $('scenes').append(button);
+}
+function openFile(file) { if (!file) return; press(null); open(() => file.arrayBuffer(), file.name.replace(/\.tiff?$/i, '')); }
+$('file').onchange = e => { openFile(e.target.files[0]); e.target.value = ''; };
+addEventListener('dragover', e => { e.preventDefault(); $('drop').classList.add('over'); });
+addEventListener('dragleave', e => { if (!e.relatedTarget) $('drop').classList.remove('over'); });
+addEventListener('drop', e => { e.preventDefault(); $('drop').classList.remove('over'); openFile(e.dataTransfer.files[0]); });
+$('cut').oninput = e => $('stage').style.setProperty('--cut', `${e.target.value}%`);
+$('threshold').oninput = e => { $('level').textContent = (+e.target.value).toFixed(2); };
+$('threshold').onchange = drawResult;
+document.querySelectorAll('[name=view]').forEach(radio => { radio.onchange = drawBefore; });
+$('scenes').firstElementChild.click();
+</script>
+</body>
+</html>
