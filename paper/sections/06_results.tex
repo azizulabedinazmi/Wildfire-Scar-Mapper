@@ -1,10 +1,9 @@
 \section{Results}\label{sec:results}
 
 \begin{ppkeybox}[Key result]
-\small \draftnote{one sentence that answers the title, once the results are in.}
-With all \res{scenesFull} labelled scenes, pretraining changes the burn IoU of the same network by \res{hOne} points (95\% interval
-\res{hOneLo} to \res{hOneHi}). With \res{scenesTen} scenes the change is \res{gainRandTen} points (\res{gainRandTenLo} to
-\res{gainRandTenHi}).
+\small A U-Net pretrained on everyday photos beats pretrained Prithvi at every label budget: \res{iouUnetFull} against \res{iouPreFull} with
+\res{scenesFull} labelled scenes, and \res{iouUnetTen} against \res{iouPreTen} with \res{scenesTen}. Satellite pretraining raises the same
+network by only \res{hOne} points at full data (95\% interval \res{hOneLo} to \res{hOneHi}).
 \end{ppkeybox}
 
 \begin{figure*}[t]
@@ -51,4 +50,22 @@ With all \res{scenesFull} labelled scenes, pretraining changes the burn IoU of t
   \end{tabular}
 \end{table}
 
-\draftnote{RESULTS PROSE: write after the Kaggle run.}
+\paragraph{Pretraining against random weights.} Prithvi weights help the same network, but not by much (\cref{fig:budget}, \cref{tab:main}). With all
+labels the gain is \res{hOne} points. Its interval excludes zero, yet the estimate is below the 2 points we had set as worth having, so H1 is not
+supported. The gain is \res{gainRandTen} points with \res{scenesTen} scenes, \res{gainRandTwentyFive} with \res{scenesTwentyFive} and
+\res{gainRandFifty} with \res{scenesFifty}, where the interval includes zero. H2 says that pretraining matters more when labels are
+scarce. The difference between the gains at 10\% and 100\% is \res{hTwo} points, with an interval from \res{hTwoLo} to
+\res{hTwoHi}. It points the expected way but this test set cannot confirm it.
+
+\paragraph{Prithvi against the U-Net.} H3 and H4 fail in the opposite direction. The U-Net leads at every budget and all four intervals exclude
+zero. The gap is widest with the fewest labels: pretrained Prithvi scores \res{hFour} points relative to the U-Net at \res{scenesTen} scenes (interval
+\res{hFourLo} to \res{hFourHi}) and \res{hThree} at \res{scenesFull} (\res{hThreeLo} to \res{hThreeHi}). The U-Net also needs few labels. With
+\res{scenesTen} scenes it already reaches \res{iouUnetTen}, against \res{iouPreFull} for Prithvi with ten times as many. This last comparison was not
+planned, and its difference of \res{fewMany} points has an interval that includes zero (\res{fewManyLo} to \res{fewManyHi}).
+
+\paragraph{Against the burn index.} Every trained network beats the burn index with \res{scenesTen} scenes, the weakest by \res{hFive} points (H5). Labels
+are worth collecting here, even a few.
+
+\paragraph{The larger foundation model.} The released Prithvi 2.0 checkpoint scores \res{iouRef}, \res{refUnet} points relative to our U-Net
+(\res{refUnetLo} to \res{refUnetHi}). It has a larger encoder, newer pretraining and its authors' own training recipe, so this gap cannot be assigned to
+pretraining alone. It does show that our U-Net is not the ceiling for this dataset.

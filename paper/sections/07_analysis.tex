@@ -24,4 +24,32 @@
   \label{fig:errors}
 \end{figure*}
 
-\draftnote{ANALYSIS PROSE: write after the Kaggle run.}
+\draftnote{CHECKS PROSE}
+
+\begin{table}[t]
+  \centering
+  \caption{Burn IoU (\%) by labelled burned area, all labels, mean of three seeds.}
+  \label{tab:size}
+  \footnotesize\setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{@{}lrrrrr@{}}
+    \toprule
+    Burned area (ha) & Scenes & Prithvi & U-Net & Random & NBR \\
+    \midrule
+    \tablerows{generated/table_size}
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Fire size.} All methods do worse on small scars (\cref{fig:size}, \cref{tab:size}). The U-Net has the best score in each of the four size groups, so its
+lead does not come from a few large fires. For the area of a single scene, the median error is \res{areaUnet}\% for the U-Net, \res{areaPre}\% for
+pretrained Prithvi and \res{areaNbr}\% for the burn index. Added over all test scenes the U-Net maps \res{biasUnet}\% more burned area than the labels.
+
+\paragraph{Where the maps fail.} The worst scenes are missed by all methods (\cref{fig:errors}). In the bottom rows the labelled burn is hard to see
+in the infrared image, and the networks mark other dark or bare ground instead. Some of these may be label errors or old burns. We did not relabel
+anything.
+
+\paragraph{The official split.} On the official validation scenes our pretrained Prithvi reaches \res{offPreBest} with the best checkpoint and
+\res{offPreLast} with the last one. The published value is 73.6~\cite{jakubik2023prithvi}, so our Prithvi is not a weak copy. The U-Net
+reaches \res{offUnetBest}. The scenes that share ground with training score lower than the rest (\res{offUnetShared} against \res{offUnetNew} for the U-Net), and the
+burn index, which cannot memorise ground, shows the same pattern (\res{offNbrShared} against \res{offNbrNew}). The overlap therefore marks harder
+scenes, and we see no sign that it inflates the published scores.

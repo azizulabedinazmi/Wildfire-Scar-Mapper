@@ -14,4 +14,3 @@ paper/*.fls
 paper/*.fdb_latexmk
 paper/*.synctex.gz
 .gradio/
-.claude/
