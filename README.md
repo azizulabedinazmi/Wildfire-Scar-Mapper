@@ -15,7 +15,7 @@
 only seen everyday photos beat Prithvi 1.0 at every label budget.**
 
 <p align="center">
-  <a href="https://huggingface.co/spaces/azizulabedinazmi/wildfire-scar-mapper"><b>Try the app</b></a> ·
+  <a href="#the-app"><b>See the app</b></a> ·
   <a href="https://www.kaggle.com/code/azizulabedinazmi/wildfire-scar-mapper"><b>Run the notebook</b></a> ·
   <a href="paper/wildfire_scar_mapper.pdf"><b>Read the paper</b></a> ·
   <a href="https://huggingface.co/azizulabedinazmi/wildfire-scar-mapper"><b>Get the model</b></a>
@@ -73,11 +73,17 @@ scenes.
 ## The app
 
 <p align="center">
-  <a href="https://huggingface.co/spaces/azizulabedinazmi/wildfire-scar-mapper"><img src="assets/app.png" width="85%" alt="The app: a before and after slider over a satellite scene, the burned area in hectares and the controls"/></a>
+  <img src="assets/app.png" width="85%" alt="The app: a before and after slider over a satellite scene, the burned area in hectares and the controls"/>
 </p>
 
 Pick a scene or upload a six-band GeoTIFF. You get a before/after slider, the burned area in hectares, and a GeoTIFF and GeoJSON of the
-scar that open in QGIS. It runs on a CPU.
+scar that open in QGIS. It runs on a CPU. To start it, download the `app/` folder from the output of the
+[Kaggle notebook](https://www.kaggle.com/code/azizulabedinazmi/wildfire-scar-mapper/output), then run this inside it:
+
+```
+pip install -r requirements.txt
+python app.py
+```
 
 ## Where it fails
 

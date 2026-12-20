@@ -13,7 +13,7 @@ metrics: [mean_iou]
 
 A U-Net (ResNet-34, ImageNet start) that outlines burned ground in six-band Harmonized Landsat and Sentinel-2 scenes. It comes from a study of
 how much a satellite foundation model helps on this task. The U-Net beat the fine-tuned Prithvi 1.0 at every label budget, so it is the
-model the [app](https://huggingface.co/spaces/azizulabedinazmi/wildfire-scar-mapper) uses.
+model the project's app uses.
 
 [Paper and repository](https://github.com/azizulabedinazmi/Wildfire-Scar-Mapper) · [Kaggle notebook](https://www.kaggle.com/code/azizulabedinazmi/wildfire-scar-mapper)
 
