@@ -1,0 +1,202 @@
+\begin{thebibliography}{25}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Chuvieco et~al.(2019)Chuvieco, Mouillot, van~der Werf, San~Miguel,
+  Tanase, Koutsias, Garc{\'i}a, Yebra, Padilla, Gitas, Heil, Hawbaker, and
+  Giglio]{chuvieco2019burned}
+Emilio Chuvieco, Florent Mouillot, Guido~R. van~der Werf, Jes{\'u}s San~Miguel,
+  Mihai Tanase, Nikos Koutsias, Mariano Garc{\'i}a, Marta Yebra, Marc Padilla,
+  Ioannis Gitas, Angelika Heil, Todd~J. Hawbaker, and Louis Giglio.
+\newblock Historical background and current developments for mapping burned
+  area from satellite {Earth} observation.
+\newblock \emph{Remote Sensing of Environment}, 225:\penalty0 45--64, 2019.
+\newblock \doi{10.1016/j.rse.2019.02.013}.
+
+\bibitem[Claverie et~al.(2018)Claverie, Ju, Masek, Dungan, Vermote, Roger,
+  Skakun, and Justice]{claverie2018hls}
+Martin Claverie, Junchang Ju, Jeffrey~G. Masek, Jennifer~L. Dungan, Eric~F.
+  Vermote, Jean-Claude Roger, Sergii~V. Skakun, and Christopher Justice.
+\newblock The {Harmonized Landsat and Sentinel-2} surface reflectance data set.
+\newblock \emph{Remote Sensing of Environment}, 219:\penalty0 145--161, 2018.
+\newblock \doi{10.1016/j.rse.2018.09.002}.
+
+\bibitem[Jakubik et~al.(2023)Jakubik, Roy, Phillips, Fraccaro, Godwin,
+  Zadrozny, Szwarcman, Gomes, Nyirjesy, Edwards, et~al.]{jakubik2023prithvi}
+Johannes Jakubik, Sujit Roy, C.~E. Phillips, Paolo Fraccaro, Denys Godwin,
+  Bianca Zadrozny, Daniela Szwarcman, Carlos Gomes, Gabby Nyirjesy, Blair
+  Edwards, et~al.
+\newblock Foundation models for generalist geospatial artificial intelligence.
+\newblock \emph{arXiv preprint arXiv:2310.18660}, 2023.
+
+\bibitem[Marsocci et~al.(2024)Marsocci, Jia, Le~Bellier, Kerekes, Zeng, Hafner,
+  Gerard, Brune, Yadav, Shibli, et~al.]{marsocci2024pangaea}
+Valerio Marsocci, Yuru Jia, Georges Le~Bellier, David Kerekes, Liang Zeng,
+  Sebastian Hafner, Sebastian Gerard, Eric Brune, Ritu Yadav, Ali Shibli,
+  et~al.
+\newblock {PANGAEA}: A global and inclusive benchmark for geospatial foundation
+  models.
+\newblock \emph{arXiv preprint arXiv:2412.04204}, 2024.
+
+\bibitem[Garc{\'i}a and Caselles(1991)]{garcia1991burns}
+M.~J.~L{\'o}pez Garc{\'i}a and V.~Caselles.
+\newblock Mapping burns and natural reforestation using {Thematic Mapper} data.
+\newblock \emph{Geocarto International}, 6\penalty0 (1):\penalty0 31--37, 1991.
+\newblock \doi{10.1080/10106049109354290}.
+
+\bibitem[Miller and Thode(2007)]{miller2007rdnbr}
+Jay~D. Miller and Andrea~E. Thode.
+\newblock Quantifying burn severity in a heterogeneous landscape with a
+  relative version of the delta {Normalized Burn Ratio} ({dNBR}).
+\newblock \emph{Remote Sensing of Environment}, 109\penalty0 (1):\penalty0
+  66--80, 2007.
+\newblock \doi{10.1016/j.rse.2006.12.006}.
+
+\bibitem[Eidenshink et~al.(2007)Eidenshink, Schwind, Brewer, Zhu, Quayle, and
+  Howard]{eidenshink2007mtbs}
+Jeff Eidenshink, Brian Schwind, Ken Brewer, Zhi-Liang Zhu, Brad Quayle, and
+  Stephen Howard.
+\newblock A project for monitoring trends in burn severity.
+\newblock \emph{Fire Ecology}, 3\penalty0 (1):\penalty0 3--21, 2007.
+\newblock \doi{10.4996/fireecology.0301003}.
+
+\bibitem[Dosovitskiy et~al.(2020)Dosovitskiy, Beyer, Kolesnikov, Weissenborn,
+  Zhai, Unterthiner, Dehghani, Minderer, Heigold, Gelly, Uszkoreit, and
+  Houlsby]{dosovitskiy2020vit}
+Alexey Dosovitskiy, Lucas Beyer, Alexander Kolesnikov, Dirk Weissenborn,
+  Xiaohua Zhai, Thomas Unterthiner, Mostafa Dehghani, Matthias Minderer, Georg
+  Heigold, Sylvain Gelly, Jakob Uszkoreit, and Neil Houlsby.
+\newblock An image is worth 16x16 words: Transformers for image recognition at
+  scale.
+\newblock \emph{arXiv preprint arXiv:2010.11929}, 2020.
+
+\bibitem[He et~al.(2021)He, Chen, Xie, Li, Doll{\'a}r, and Girshick]{he2021mae}
+Kaiming He, Xinlei Chen, Saining Xie, Yanghao Li, Piotr Doll{\'a}r, and Ross
+  Girshick.
+\newblock Masked autoencoders are scalable vision learners.
+\newblock \emph{arXiv preprint arXiv:2111.06377}, 2021.
+
+\bibitem[Szwarcman et~al.(2024)Szwarcman, Roy, Fraccaro, G{\'i}slason,
+  Blumenstiel, Ghosal, de~Oliveira, Almeida, Sedona, Kang,
+  et~al.]{szwarcman2024prithvi2}
+Daniela Szwarcman, Sujit Roy, Paolo Fraccaro, {\TH}orsteinn~El{\'i}
+  G{\'i}slason, Benedikt Blumenstiel, Rinki Ghosal, Pedro~Henrique de~Oliveira,
+  Joao Lucas de~Sousa Almeida, Rocco Sedona, Yanghui Kang, et~al.
+\newblock Prithvi-{EO}-2.0: A versatile multi-temporal foundation model for
+  earth observation applications.
+\newblock \emph{arXiv preprint arXiv:2412.02732}, 2024.
+
+\bibitem[Saif et~al.(2026)Saif, Rahman, Majumder, Rahman, and
+  Alam]{saif2026labelerrors}
+Mollah~Md Saif, Showrin Rahman, Anindya Majumder, Sowad Rahman, and Md.
+  Golam~Rabiul Alam.
+\newblock Benchmarking geospatial foundation models under calibrated label
+  errors.
+\newblock \emph{arXiv preprint arXiv:2611.30215}, 2026.
+
+\bibitem[Knezevic et~al.(2026)Knezevic, Atzberger, Feng, Pellegrini, Keshav,
+  and Coomes]{knezevic2026embeddings}
+Jovana Knezevic, Clement Atzberger, Zhengpeng Feng, Adam F.~A. Pellegrini,
+  Srinivasan Keshav, and David Coomes.
+\newblock Annual {Earth}-observation embeddings encode wildfire disturbance and
+  support simplified burned area mapping.
+\newblock \emph{arXiv preprint arXiv:2609.25731}, 2026.
+
+\bibitem[Roberts et~al.(2017)Roberts, Bahn, Ciuti, Boyce, Elith,
+  Guillera-Arroita, Hauenstein, Lahoz-Monfort, Schr{\"o}der, Thuiller, Warton,
+  Wintle, Hartig, and Dormann]{roberts2017blockcv}
+David~R. Roberts, Volker Bahn, Simone Ciuti, Mark~S. Boyce, Jane Elith,
+  Gurutzeta Guillera-Arroita, Severin Hauenstein, Jos{\'e}~J. Lahoz-Monfort,
+  Boris Schr{\"o}der, Wilfried Thuiller, David~I. Warton, Brendan~A. Wintle,
+  Florian Hartig, and Carsten~F. Dormann.
+\newblock Cross-validation strategies for data with temporal, spatial,
+  hierarchical, or phylogenetic structure.
+\newblock \emph{Ecography}, 40\penalty0 (8):\penalty0 913--929, 2017.
+\newblock \doi{10.1111/ecog.02881}.
+
+\bibitem[Ploton et~al.(2020)Ploton, Mortier, R{\'e}jou-M{\'e}chain, Barbier,
+  Picard, Rossi, Dormann, Cornu, Viennois, Bayol, Lyapustin, Gourlet-Fleury,
+  and P{\'e}lissier]{ploton2020spatial}
+Pierre Ploton, Fr{\'e}d{\'e}ric Mortier, Maxime R{\'e}jou-M{\'e}chain, Nicolas
+  Barbier, Nicolas Picard, Vivien Rossi, Carsten Dormann, Guillaume Cornu,
+  Ga{\"e}lle Viennois, Nicolas Bayol, Alexei Lyapustin, Sylvie Gourlet-Fleury,
+  and Rapha{\"e}l P{\'e}lissier.
+\newblock Spatial validation reveals poor predictive performance of large-scale
+  ecological mapping models.
+\newblock \emph{Nature Communications}, 11\penalty0 (1):\penalty0 4540, 2020.
+\newblock \doi{10.1038/s41467-020-18321-y}.
+
+\bibitem[Kapoor and Narayanan(2023)]{kapoor2023leakage}
+Sayash Kapoor and Arvind Narayanan.
+\newblock Leakage and the reproducibility crisis in machine-learning-based
+  science.
+\newblock \emph{Patterns}, 4\penalty0 (9):\penalty0 100804, 2023.
+\newblock \doi{10.1016/j.patter.2023.100804}.
+
+\bibitem[{IBM NASA Geospatial}(2023)]{hlsburnscars2023}
+{IBM NASA Geospatial}.
+\newblock {HLS} burn scars (hls\_burn\_scars), 2023.
+\newblock Dataset, CC BY 4.0.
+
+\bibitem[{IBM NASA Geospatial}()]{prithvi2burnscars}
+{IBM NASA Geospatial}.
+\newblock Prithvi-{EO}-2.0-300{M}-{BurnScars}.
+\newblock
+  \url{https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-2.0-300M-BurnScars}.
+\newblock Model card, weights and split files; accessed 2026-12-20.
+
+\bibitem[Ronneberger et~al.(2015)Ronneberger, Fischer, and
+  Brox]{ronneberger2015unet}
+Olaf Ronneberger, Philipp Fischer, and Thomas Brox.
+\newblock {U-Net}: Convolutional networks for biomedical image segmentation.
+\newblock \emph{arXiv preprint arXiv:1505.04597}, 2015.
+
+\bibitem[He et~al.(2015)He, Zhang, Ren, and Sun]{he2015resnet}
+Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun.
+\newblock Deep residual learning for image recognition.
+\newblock \emph{arXiv preprint arXiv:1512.03385}, 2015.
+
+\bibitem[Deng et~al.(2009)Deng, Dong, Socher, Li, Li, and
+  Fei-Fei]{deng2009imagenet}
+Jia Deng, Wei Dong, Richard Socher, Li-Jia Li, Kai Li, and Li~Fei-Fei.
+\newblock {ImageNet}: A large-scale hierarchical image database.
+\newblock In \emph{2009 IEEE Conference on Computer Vision and Pattern
+  Recognition}, pages 248--255, 2009.
+\newblock \doi{10.1109/CVPR.2009.5206848}.
+
+\bibitem[Iakubovskii(2019)]{iakubovskii2019smp}
+Pavel Iakubovskii.
+\newblock Segmentation models {PyTorch}.
+\newblock \url{https://github.com/qubvel/segmentation_models.pytorch}, 2019.
+
+\bibitem[Loshchilov and Hutter(2017)]{loshchilov2017adamw}
+Ilya Loshchilov and Frank Hutter.
+\newblock Decoupled weight decay regularization.
+\newblock \emph{arXiv preprint arXiv:1711.05101}, 2017.
+
+\bibitem[Milletari et~al.(2016)Milletari, Navab, and Ahmadi]{milletari2016vnet}
+Fausto Milletari, Nassir Navab, and Seyed-Ahmad Ahmadi.
+\newblock {V-Net}: Fully convolutional neural networks for volumetric medical
+  image segmentation.
+\newblock \emph{arXiv preprint arXiv:1606.04797}, 2016.
+
+\bibitem[Gomes et~al.(2025)Gomes, Blumenstiel, Almeida, de~Oliveira, Fraccaro,
+  Escofet, Szwarcman, Simumba, Kienzler, and Zadrozny]{gomes2025terratorch}
+Carlos Gomes, Benedikt Blumenstiel, Joao Lucas de~Sousa Almeida, Pedro~Henrique
+  de~Oliveira, Paolo Fraccaro, Francesc~Marti Escofet, Daniela Szwarcman, Naomi
+  Simumba, Romeo Kienzler, and Bianca Zadrozny.
+\newblock {TerraTorch}: The geospatial foundation models toolkit.
+\newblock \emph{arXiv preprint arXiv:2503.20563}, 2025.
+
+\bibitem[Paszke et~al.(2019)Paszke, Gross, Massa, Lerer, Bradbury, Chanan,
+  Killeen, Lin, Gimelshein, Antiga, et~al.]{paszke2019pytorch}
+Adam Paszke, Sam Gross, Francisco Massa, Adam Lerer, James Bradbury, Gregory
+  Chanan, Trevor Killeen, Zeming Lin, Natalia Gimelshein, Luca Antiga, et~al.
+\newblock {PyTorch}: An imperative style, high-performance deep learning
+  library.
+\newblock \emph{arXiv preprint arXiv:1912.01703}, 2019.
+
+\end{thebibliography}

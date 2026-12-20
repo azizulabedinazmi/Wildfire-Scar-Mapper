@@ -50,8 +50,8 @@ charts' axis starts at 66.
   level with Prithvi. Everyday photos were worth 5 to 8 points; satellite images were worth 2 to 3 at the same two budgets.
 - **Prithvi was not held back by its settings.** A higher learning rate, a slower encoder and three times the training did not bring it to
   the U-Net's level (one seed each).
-- **A bigger foundation model does better.** The Prithvi 2.0 burn scar model that NASA and IBM released scores 84.9 here, above my U-Net.
-  It has a larger encoder and a different training recipe, so this is not a like-for-like test.
+- **A bigger foundation model may do better.** The Prithvi 2.0 burn scar model that NASA and IBM released scores 84.9 here, 3.2 points above
+  my U-Net, but the 95% interval (−0.2 to 7.4) just includes zero. It has a larger encoder and a different training recipe, so this is not a like-for-like test.
 - **That released model scores 84.9, not the 87.5 on its model card.** IBM's own library gives 84.8 on the same files.
 
 Five hypotheses and their pass rules were committed before training. Four failed. They are in the paper as they came out, and
@@ -67,7 +67,8 @@ Five hypotheses and their pass rules were committed before training. Four failed
   <img src="figures/demo_learning.gif" width="90%" alt="Animation: burn maps of one validation scene during training for Prithvi from scratch, pretrained Prithvi and the U-Net"/>
 </p>
 
-Pretraining gives a faster start. By the end of training the maps of this easy scene are hard to tell apart.
+This fire is an easy one: all three networks find it within 160 steps and end between 93 and 95 IoU. The gaps in the table come from harder
+scenes.
 
 ## The app
 
@@ -102,7 +103,7 @@ the app and every number in the paper.
 |---|---|
 | [`paper/`](paper) | LaTeX source, PDF and the [reference check](paper/references_check.md) |
 | [`figures/`](figures), [`results/`](results) | figures, tables and scores of every run, written by the notebook |
-| [`huggingface/`](huggingface) | the app and the pages of the model and the demo |
+| [`huggingface/`](huggingface) | the pages of the model and the demo (the notebook writes the app itself) |
 
 ## Cite
 

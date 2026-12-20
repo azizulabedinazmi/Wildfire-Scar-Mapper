@@ -4,8 +4,8 @@ For burn scars in single HLS scenes of the US, pretraining Prithvi 1.0 on satell
 labels and \res{gainRandTen} with \res{scenesTen} scenes. A U-Net pretrained on everyday photos gained more from its pretraining and won at every
 budget. We could not show that satellite pretraining helps more when labels are scarce, and four of our five hypotheses failed.
 
-Someone with 50 labelled scenes should start with a pretrained U-Net. The larger Prithvi 2.0 checkpoint scores higher than anything we trained, so the
-open question is what produces that score: its size, its newer pretraining data or its recipe. The same random-weights control, applied to that model,
+Someone with 50 labelled scenes should start with a pretrained U-Net. The larger Prithvi 2.0 checkpoint has the highest score on this test set, though
+its lead over our U-Net is not certain. The open question is what produces that score: its size, its newer pretraining data or its recipe. The same random-weights control, applied to that model,
 would answer it. Reports on foundation models should include this control and a pretrained convolutional baseline.
 
 \section*{AI-use disclosure}
