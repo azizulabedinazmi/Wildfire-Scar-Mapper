@@ -3,7 +3,8 @@
 \begin{ppkeybox}[Key result]
 \small A U-Net pretrained on everyday photos beats pretrained Prithvi at every label budget: \res{iouUnetFull} against \res{iouPreFull} with
 \res{scenesFull} labelled scenes, and \res{iouUnetTen} against \res{iouPreTen} with \res{scenesTen}. Satellite pretraining raises the same
-network by only \res{hOne} points at full data (95\% interval \res{hOneLo} to \res{hOneHi}).
+network by only \res{hOne} points at full data (95\% interval \res{hOneLo} to \res{hOneHi}). The photos, not the design, put the U-Net ahead: without them it
+drops to \res{iouScrFull}.
 \end{ppkeybox}
 
 \begin{figure*}[t]
@@ -56,6 +57,14 @@ supported. The gain is \res{gainRandTen} points with \res{scenesTen} scenes, \re
 \res{gainRandFifty} with \res{scenesFifty}, where the interval includes zero. H2 says that pretraining matters more when labels are
 scarce. The difference between the gains at 10\% and 100\% is \res{hTwo} points, with an interval from \res{hTwoLo} to
 \res{hTwoHi}. It points the expected way but this test set cannot confirm it.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.92\linewidth]{figures/fig_pretrain.pdf}
+  \caption{What pretraining adds to each network, mean of three seeds. The U-Net starts from everyday photos (ImageNet), Prithvi from satellite
+  images.}
+  \label{fig:pretrain}
+\end{figure}
 
 \paragraph{Prithvi against the U-Net.} H3 and H4 fail in the opposite direction. The U-Net leads at every budget and all four intervals exclude
 zero. The gap is widest with the fewest labels: pretrained Prithvi scores \res{hFour} points relative to the U-Net at \res{scenesTen} scenes (interval

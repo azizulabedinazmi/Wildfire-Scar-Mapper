@@ -11,8 +11,8 @@
   <a href="https://orcid.org/0009-0003-5269-6900"><img src="assets/badges/orcid.svg" alt="ORCID 0009-0003-5269-6900"/></a>
 </p>
 
-**NASA and IBM trained a model on years of satellite images. I tested how much that helps when you map wildfire scars. A plain U-Net,
-pretrained on everyday photos, beat it at every label budget.**
+**NASA and IBM trained Prithvi on years of satellite images. I tested how much that helps when you map wildfire scars. A plain U-Net that had
+only seen everyday photos beat Prithvi 1.0 at every label budget.**
 
 <p align="center">
   <a href="https://huggingface.co/spaces/azizulabedinazmi/wildfire-scar-mapper"><b>Try the app</b></a> ·
@@ -46,13 +46,20 @@ charts' axis starts at 66.
   scenes. I had set 2 points at full data as worth having, so that hypothesis is not supported.
 - **The U-Net wins anyway**, by 3.5 points with all labels and 6.3 with 52 scenes. It has a quarter of the parameters and trains in
   half the time.
-- @@CHECKS@@
+- **It is the photos, not the design.** Trained from scratch, the same U-Net drops to 76.8 with all labels and 72.2 with 52 scenes, about
+  level with Prithvi. Everyday photos were worth 5 to 8 points; satellite images were worth 2 to 3 at the same two budgets.
+- **Prithvi was not held back by its settings.** A higher learning rate, a slower encoder and three times the training did not bring it to
+  the U-Net's level (one seed each).
 - **A bigger foundation model does better.** The Prithvi 2.0 burn scar model that NASA and IBM released scores 84.9 here, above my U-Net.
   It has a larger encoder and a different training recipe, so this is not a like-for-like test.
 - **That released model scores 84.9, not the 87.5 on its model card.** IBM's own library gives 84.8 on the same files.
 
 Five hypotheses and their pass rules were committed before training. Four failed. They are in the paper as they came out, and
 [RESEARCH_PLAN.md](RESEARCH_PLAN.md) lists every change made after the start.
+
+<p align="center">
+  <img src="figures/fig_pretrain.png" width="460" alt="What pretraining adds: 7.7 and 4.8 points for the U-Net from photos, 3.2 and 1.7 points for Prithvi from satellite images"/>
+</p>
 
 ## Watch three networks learn the same fire
 

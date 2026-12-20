@@ -65,7 +65,8 @@ U-Net and a burn index. The hypotheses were fixed before training, the test scen
 resample map tiles. Satellite pretraining helps the same network a little: \res{hOne} points of burn IoU with all labels (95\% interval \res{hOneLo}
 to \res{hOneHi}) and \res{gainRandTen} with \res{scenesTen} scenes. We could not confirm that the gain grows when labels are scarce. The U-Net
 beats pretrained Prithvi at every budget, \res{iouUnetFull} against \res{iouPreFull} with all labels and \res{iouUnetTen} against \res{iouPreTen} with
-\res{scenesTen} scenes. \draftnote{CHECKS SENTENCE}
+\res{scenesTen} scenes. Without its ImageNet weights the U-Net drops to \res{iouScrFull} and \res{iouScrTen}, so everyday photos helped more here than
+satellite images did.
 The larger Prithvi 2.0 model released for this task scores \res{iouRef}, above our U-Net, under a different recipe. Its model card says 87.5, which neither our
 code nor the authors' library reproduces from the released files. A plain U-Net should be the first baseline for this task. All code is one
 public notebook.

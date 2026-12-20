@@ -2,14 +2,14 @@
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.84\linewidth]{figures/fig_size.pdf}
+  \includegraphics[width=0.74\linewidth]{figures/fig_size.pdf}
   \caption{Left: burn IoU by labelled burned area, all labels. Right: mapped against labelled area for each test scene.}
   \label{fig:size}
 \end{figure*}
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.90\linewidth]{figures/fig_curves.pdf}
+  \includegraphics[width=0.82\linewidth]{figures/fig_curves.pdf}
   \caption{Validation IoU during training at the four label budgets. Lines are means over three seeds and bands span the lowest and highest
   seed.}
   \label{fig:curves}
@@ -17,14 +17,43 @@
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.80\linewidth]{figures/fig_errors.pdf}
+  \includegraphics[width=0.64\linewidth]{figures/fig_errors.pdf}
   \caption{Good to bad. Test scenes with a scar above 300\,ha, ranked by the IoU of pretrained Prithvi: second best, median, lower quartile, third
   worst and worst. Orange: correct. Pink: false alarm.
   Blue: missed. The number is the scene IoU in percent.}
   \label{fig:errors}
 \end{figure*}
 
-\draftnote{CHECKS PROSE}
+\begin{table}[t]
+  \centering
+  \caption{Exploratory recipe changes, all labels, one seed. Burn IoU (\%) before and after the change.}
+  \label{tab:checks}
+  \footnotesize\setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}p{0.50\linewidth}rrrr@{}}
+    \toprule
+    & \multicolumn{2}{c}{Validation} & \multicolumn{2}{c}{Test} \\
+    Network and change & before & after & before & after \\
+    \midrule
+    \tablerows{generated/table_checks}
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The first two paragraphs report \res{nExtra} runs that were added after the main results were known. They are exploratory and change no
+verdict in \cref{tab:verdicts}.
+
+\paragraph{Photos or design?} We trained the same U-Net from random weights. It falls to \res{iouScrTen} with \res{scenesTen} scenes and \res{iouScrFull} with
+\res{scenesFull}, which is \res{scrPreTen} (\res{scrPreTenLo} to \res{scrPreTenHi}) and \res{scrPreFull} points (\res{scrPreFullLo} to \res{scrPreFullHi})
+relative to pretrained Prithvi. Both intervals include zero. ImageNet pretraining is therefore what puts the U-Net ahead: it adds \res{gainImgTen} points (\res{gainImgTenLo} to
+\res{gainImgTenHi}) at the smallest budget and \res{gainImgFull} (\res{gainImgFullLo} to \res{gainImgFullHi}) at the largest, more than satellite
+pretraining adds to Prithvi (\cref{fig:pretrain}). The two networks differ in design, so this compares two pretrained models that people use, and not two
+sources of images in isolation.
+
+\paragraph{Was Prithvi held back?} Its best learning rate was the highest one tried, and 2,000 steps may be short. None of the three changes
+to its recipe brought it to the U-Net's level (\cref{tab:checks}). A higher learning rate and a slower encoder both scored lower. Three times the steps
+moved its test score from \res{chkPreLongBase} to \res{chkPreLong}. The same change took the network with random weights from \res{chkRandLongBase} to
+\res{chkRandLong} and the U-Net from \res{chkUnetLongBase} to \res{chkUnetLong}. With one seed each these are indications only, but they suggest
+that the small gain from satellite pretraining may shrink further with longer training.
 
 \begin{table}[t]
   \centering

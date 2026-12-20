@@ -16,5 +16,5 @@ as a training scene, so climate and vegetation can be alike.
 160 scenes at every budget, so a real project with 52 labelled scenes would have fewer scenes to choose a checkpoint with. Three seeds per
 cell give only a rough view of training noise.
 
-\paragraph{A fixed training length.} Every network trained for 2,000 steps. Random weights may need longer to catch up, so the gain from
-pretraining should be read as the gain at this training length.
+\paragraph{A fixed training length.} Every network in the main experiment trained for 2,000 steps. The one-seed check in \cref{tab:checks} suggests that
+random weights catch up with more steps, so the gain from satellite pretraining should be read as the gain at this training length.

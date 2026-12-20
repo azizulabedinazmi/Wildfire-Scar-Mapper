@@ -19,6 +19,8 @@ ImageNet-pretrained U-Net and a one-threshold burn index set the scale. Our cont
 \begin{enumerate}[label=(\roman*)]
   \item a label-budget experiment in which only the starting weights differ, with hypotheses fixed before training and intervals
   from a paired bootstrap over map tiles;
+  \item exploratory checks which show that the U-Net's lead comes from ImageNet pretraining and that no recipe change we tried closes the
+  gap;
   \item a pixel-exact overlap audit of the dataset's official split, which shares ground between training and validation but almost no
   labelled scar pixels;
   \item a check of the scoring code against the public library, which shows that the released Prithvi 2.0 burn scar checkpoint scores
