@@ -72,3 +72,8 @@ One notebook holds all the code and writes the app, figures, result tables and p
 3. **Same day, before the full run: overlap count corrected.** On the 30 m pixel grid, 83 of 264 official validation chips
    share ground with a training chip, not 89. The first count used longitude/latitude boxes, which are slightly larger
    than the tilted chips. The other two figures (29 by more than half, 0.7% of burned pixels) do not change.
+4. **2026-12-20, after the full run: exploratory checks added.** All five hypotheses were already decided (H1 to H4 not
+   supported, H5 supported) and their runs are kept unchanged. Two questions came from the results. Was Prithvi held back
+   by the recipe, since its best learning rate was the highest one tried? Does the U-Net win through its design or through
+   ImageNet pretraining? Twelve more runs: six recipe changes with one seed each, and the U-Net without pretraining at
+   10% and 100% with three seeds. They are reported as exploratory, whatever they show, and change no verdict.
