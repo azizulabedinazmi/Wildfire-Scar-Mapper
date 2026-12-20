@@ -42,7 +42,7 @@
 
 \paragraph{Fire size.} All methods do worse on small scars (\cref{fig:size}, \cref{tab:size}). The U-Net has the best score in each of the four size groups, so its
 lead does not come from a few large fires. For the area of a single scene, the median error is \res{areaUnet}\% for the U-Net, \res{areaPre}\% for
-pretrained Prithvi and \res{areaNbr}\% for the burn index. Added over all test scenes the U-Net maps \res{biasUnet}\% more burned area than the labels.
+pretrained Prithvi and \res{areaNbr}\% for the burn index. Added over all test scenes, the U-Net's burned area differs from the labels by \res{biasUnet}\%.
 
 \paragraph{Where the maps fail.} The worst scenes are missed by all methods (\cref{fig:errors}). In the bottom rows the labelled burn is hard to see
 in the infrared image, and the networks mark other dark or bare ground instead. Some of these may be label errors or old burns. We did not relabel

@@ -58,8 +58,17 @@
 \ppfront{
 \maketitle
 \begin{abstract}
-\draftnote{write last; at most 1,920 characters for arXiv.}
-One paragraph: problem, data and method, main result with numbers (macros), negative results, what is open.
+Geospatial foundation models are said to reduce the number of labels a mapping task needs. We test this on burn scars with 804
+Harmonized Landsat and Sentinel-2 scenes. The same network is trained from NASA and IBM's Prithvi-EO-1.0 weights and from random weights on
+\res{scenesTen}, \res{scenesTwentyFive}, \res{scenesFifty} and \res{scenesFull} labelled scenes, three seeds each, next to an ImageNet-pretrained
+U-Net and a burn index. The hypotheses were fixed before training, the test scenes share no ground with the training scenes, and intervals
+resample map tiles. Satellite pretraining helps the same network a little: \res{hOne} points of burn IoU with all labels (95\% interval \res{hOneLo}
+to \res{hOneHi}) and \res{gainRandTen} with \res{scenesTen} scenes. We could not confirm that the gain grows when labels are scarce. The U-Net
+beats pretrained Prithvi at every budget, \res{iouUnetFull} against \res{iouPreFull} with all labels and \res{iouUnetTen} against \res{iouPreTen} with
+\res{scenesTen} scenes. \draftnote{CHECKS SENTENCE}
+The larger Prithvi 2.0 model released for this task scores \res{iouRef}, above our U-Net, under a different recipe. Its model card says 87.5, which neither our
+code nor the authors' library reproduces from the released files. A plain U-Net should be the first baseline for this task. All code is one
+public notebook.
 \end{abstract}
 }
 
