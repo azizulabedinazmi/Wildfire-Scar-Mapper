@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://www.kaggle.com/code/azizulabedinazmi/wildfire-scar-mapper"><img src="assets/badges/kaggle.svg" alt="Kaggle notebook, T4 x2"/></a>
-  <a href="paper/wildfire_scar_mapper.pdf"><img src="assets/badges/paper_pdf.svg" alt="Paper PDF (two-column)"/></a>
+  <a href="Wildfire-Scar-Mapper-Paper.pdf"><img src="assets/badges/paper_pdf.svg" alt="Paper PDF (two-column)"/></a>
   <a href="https://www.python.org/"><img src="assets/badges/python.svg" alt="Python"/></a>
   <a href="https://pytorch.org/"><img src="assets/badges/pytorch.svg" alt="PyTorch"/></a>
   <a href="LICENSE"><img src="assets/badges/license.svg" alt="MIT licence"/></a>
@@ -17,7 +17,7 @@ only seen everyday photos beat Prithvi 1.0 at every label budget.**
 <p align="center">
   <a href="https://huggingface.co/spaces/azizulabedinazmi/wildfire-scar-mapper"><b>Try the app</b></a> ·
   <a href="https://www.kaggle.com/code/azizulabedinazmi/wildfire-scar-mapper"><b>Run the notebook</b></a> ·
-  <a href="paper/wildfire_scar_mapper.pdf"><b>Read the paper</b></a> ·
+  <a href="Wildfire-Scar-Mapper-Paper.pdf"><b>Read the paper</b></a> ·
   <a href="https://huggingface.co/azizulabedinazmi/wildfire-scar-mapper"><b>Get the model</b></a>
 </p>
 
@@ -106,7 +106,7 @@ a Python app and every number in the paper. Only the browser app lives outside i
 
 | Folder | What is in it |
 |---|---|
-| [`paper/`](paper) | LaTeX source, PDF and the [reference check](paper/references_check.md) |
+| [`paper/`](paper) | LaTeX source of the paper and the [reference check](paper/references_check.md) |
 | [`figures/`](figures), [`results/`](results) | figures, tables and scores of every run, written by the notebook |
 | [`huggingface/`](huggingface) | the model page and the code of the browser app |
 
